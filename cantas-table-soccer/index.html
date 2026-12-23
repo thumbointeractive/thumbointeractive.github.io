@@ -1,15 +1,393 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CANTAS TABLE SOCCER</title><meta name="description" content="Table football played with bottle caps, in VR."><link rel="icon" href="Icon.png"><style>body{margin:0;background:#fff7ee;color:#32150e;font:18px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 20px 48px}h1{font-size:34px;line-height:1.2}h2{margin-top:36px}a{color:#a8380a}.hero{display:block;width:100%;background:#f15a27}.trailer{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#32150e}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}.shots img{width:100%;border-radius:8px;display:block}footer{border-top:1px solid #e7cdb8;margin-top:40px;padding-top:16px;font-size:16px}</style></head>
-<body><img class="hero" src="Hero.png" alt="CANTAS TABLE SOCCER"><main>
-<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/woam08SGv_k?rel=0" title="CANTAS TABLE SOCCER: trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h1>Flick bottle caps, score goals</h1>
-<p>The game so many of us grew up with, on a table in front of you. Every player is a bottle cap. Pinch your cap, pull it back, let go, and send the ball into the goal.</p>
-<ul><li>Play with your bare hands or with controllers</li><li>Your own room around the table, or a virtual place: a street court, a bar, an underground bunker, a classroom, or under a mango tree</li><li>Exhibition matches, playoffs, a league and a tournament, each with its own trophy</li><li>5, 7, 9 or 11 players each, with a choice of formations</li><li>Spin the cap, chip it or stop it short with the impact dial</li><li>Six tables and five ball colours</li><li>Goals and assists table, medals and fireworks</li><li>Matches are saved, so you can stop and go on later</li></ul>
-<p>One player against the computer. No internet needed.</p>
-<h2>In the game</h2>
-<div class="shots"><img src="Screenshot1.jpg" alt="A shot being pulled back, with the power gauge" loading="lazy"><img src="Screenshot2.jpg" alt="The street art table" loading="lazy"><img src="Screenshot3.jpg" alt="A goal" loading="lazy"><img src="Screenshot4.jpg" alt="The playoffs trophy" loading="lazy"></div>
-<h2>Help</h2>
-<p>Questions or problems? Write to <a href="mailto:thumbointeractive@gmail.com">thumbointeractive@gmail.com</a>.</p>
-<footer>Thumbo Interactive &middot; <a href="mailto:thumbointeractive@gmail.com">thumbointeractive@gmail.com</a> &middot; <a href="index.html">The game</a> &middot; <a href="privacy.html">Privacy policy</a><br>Thumbo Interactive is a trading name of RAKUNMI REPUBLIC LTD, registered in England and Wales, company number 17271230. Registered office: 128 City Road, London, EC1V 2NX.</footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CANTAS TABLE SOCCER</title>
+<meta name="description" content="Table football played with bottle caps. Flick a cap, hit the ball, score. Free on Meta Quest, coming soon on Android.">
+<meta property="og:title" content="CANTAS TABLE SOCCER">
+<meta property="og:description" content="Table football played with bottle caps. Free on Meta Quest, coming soon on Android.">
+<meta property="og:image" content="https://thumbointeractive.github.io/cantas-table-soccer/Hero.png">
+<meta name="theme-color" content="#F06123">
+<link rel="icon" href="Icon.png">
+<style>
+@font-face{font-family:Soccer;src:url("Soccer.otf") format("opentype");font-display:swap}
+@font-face{font-family:Rubik;src:url("Rubik.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root{--orange:#F06123;--red:#E8170B;--amber:#FCB816;--brown:#32150E;--chalk:#FFF3DF;--navy:#073B50;--pad:clamp(20px,5vw,84px);--cut:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--brown);color:var(--chalk);font:400 clamp(17px,1.25vw,20px)/1.55 Rubik,system-ui,sans-serif}
+#page{overflow:clip}
+#page h1,#page h2,#page h3{font-family:Soccer,Rubik,sans-serif;font-weight:400;margin:0;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+#page h2{font-size:clamp(40px,5.6vw,96px)}
+#page p{margin:0;text-wrap:pretty}
+#page img{display:block;max-width:none}
+#page a{color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}
+
+/* the game's own menu tile: two cut corners */
+.btn{display:inline-block;font:400 clamp(18px,1.5vw,24px)/1 Soccer,Rubik,sans-serif;text-decoration:none;color:var(--brown)!important;background:var(--amber);padding:22px 30px 20px;border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));transition:background .15s,transform .15s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline-offset:-7px;outline-color:var(--brown)}
+.rail{height:clamp(26px,3vw,46px);background:url("art/rail.webp") center/auto 100% repeat-x;position:relative;z-index:3;box-shadow:0 8px 18px #0006}
+
+/* 1. hero */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1200px;background:var(--orange);overflow:hidden;isolation:isolate}
+.burst{position:absolute;inset:0;width:100%;height:100%;z-index:-3;fill:var(--red)}
+.top{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--pad);z-index:4}
+.top img{width:clamp(130px,12vw,190px);height:auto}
+.top nav{display:flex;gap:clamp(18px,2.6vw,42px);font:400 18px/1 Soccer,Rubik,sans-serif}
+.top nav a{text-decoration:none;padding:12px 0;color:#fff}
+.top nav a:hover{color:var(--brown)}
+#page .hero h1{position:absolute;z-index:-2;left:var(--pad);top:clamp(92px,12.4svh,150px);color:#fff;font-size:min(9.4vw,15.4svh);line-height:.93}
+.hero h1 span{display:block;overflow:clip;overflow-clip-margin:.28em}
+.hero h1 b{display:block;font-weight:400;animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span+span b{animation-delay:.12s}
+.stage{position:absolute;z-index:-1;left:50%;bottom:0;width:max(100%,calc(100svh*1.5));transform:translateX(-50%);animation:set 1s cubic-bezier(.16,1,.3,1) both}
+.stage img{width:100%;height:auto}
+.hero .go{position:absolute;right:var(--pad);bottom:clamp(28px,5vh,60px);display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+@keyframes rise{from{transform:translateY(150%)}}
+@keyframes set{from{transform:translate(-50%,9%)}}
+
+/* store links: the marks stay exactly as Meta and Google draw them */
+.stores{display:flex;flex-wrap:wrap;gap:14px}
+.mq{display:flex;flex-direction:column;justify-content:center;gap:9px;height:76px;padding:0 26px;background:#fff;border-radius:9px;text-decoration:none;color:#1c1412!important;font-weight:500;font-size:14px;line-height:1}
+#page .mq img{width:184px;height:auto}
+.soon{display:flex;flex-direction:column;justify-content:center;gap:7px;width:max-content;height:76px;padding:0 26px;border-radius:9px;background:var(--brown);color:var(--chalk);font-weight:500;font-size:14px;line-height:1}
+.soon b{font:400 27px/1 Soccer,Rubik,sans-serif}
+.mq,.soon{box-shadow:0 8px 20px #32150e55}.mq{transition:transform .15s}.mq:hover{transform:translateY(-3px)}
+
+/* 2. story and trailer */
+.story{background:var(--brown);padding:clamp(80px,11vw,170px) var(--pad) clamp(80px,10vw,150px);position:relative}
+.story p{font:400 clamp(27px,3.7vw,58px)/1.16 Soccer,Rubik,sans-serif;max-width:24em}
+.story em{font-style:normal;color:var(--amber)}
+.film{position:relative;margin:clamp(48px,7vw,110px) auto 0;max-width:1240px;padding:clamp(12px,1.9vw,28px);background:url("art/rail.webp") center/auto clamp(120px,14vw,220px);box-shadow:0 40px 80px #0009}
+.film>div{position:relative;aspect-ratio:16/9;background:#000;box-shadow:inset 0 0 0 2px #0008}
+.film img,.film iframe{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;border:0}
+.play{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.play canvas{width:clamp(130px,17vw,240px);aspect-ratio:1}
+.play .fb{position:absolute;width:0;height:0;border:solid transparent;border-width:26px 0 26px 44px;border-left-color:#fff}
+.play.rv .fb{display:none}
+
+/* the clubs: the whole section wears the chosen club's colours */
+.clubs{--c:#D9261C;--k:#F6F2E8;--ink:#fff;position:relative;background:var(--c);color:var(--ink);padding:clamp(70px,8vw,130px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;overflow:hidden;isolation:isolate;transition:background .45s,color .3s}
+.rays{position:absolute;z-index:-1;width:min(74vw,1250px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);fill:var(--k);transition:fill .45s;clip-path:inset(0)}
+.clubs .pick>p{margin-top:1.3em!important;max-width:27em}
+.chosen{display:flex;align-items:center;gap:clamp(18px,2vw,34px);margin-top:clamp(34px,4.4vw,72px)}
+#page .chosen>img{width:clamp(96px,11vw,170px);height:auto;filter:drop-shadow(0 8px 12px #0005)}
+#page .chosen h3{font-size:clamp(28px,3.3vw,58px)}
+.chosen a{display:inline-block;margin-top:14px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:2px}
+.spot{position:relative;display:grid;place-items:center;width:100%}
+#page .clubs .cap{width:min(100%,760px);height:auto;justify-self:center;filter:drop-shadow(0 34px 26px #0007)}
+.cap.in{animation:drop .55s cubic-bezier(.2,1.2,.4,1)}
+@keyframes drop{from{transform:translateY(-34%) rotate(-24deg) scale(1.12);opacity:0}}
+.badges{grid-column:1/-1;margin:clamp(34px,4vw,66px) calc(var(--pad)*-1) 0;padding:24px var(--pad) 26px;background:var(--chalk);display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.badges button{width:min(calc((100% - 80px)/11),124px);aspect-ratio:1;padding:9px;background:none;border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .15s}
+#page .badges img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.badges button:hover img{transform:scale(1.08)}
+.badges button[aria-pressed=true]{background:var(--amber)}
+.badges button:focus-visible{outline-color:var(--brown);outline-offset:-4px}
+
+/* 3. the table you can play */
+.table{background:var(--amber);color:var(--brown);padding:clamp(70px,8vw,120px) var(--pad) clamp(70px,8vw,130px)}
+.table header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px 40px;max-width:min(100%,104svh);margin:0 auto clamp(24px,2.4vw,38px)}
+.table header p{grid-column:1/-1;max-width:none}
+.board{position:relative;aspect-ratio:1500/1059;max-width:min(100%,104svh);margin:0 auto;filter:drop-shadow(0 26px 22px #32150e77)}
+.board img{position:absolute;left:0;top:0;width:100%!important;height:100%}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.board canvas.drag{cursor:grabbing}
+.board #goal{pointer-events:none;inset:auto 6% auto;top:26%;width:88%;height:auto;aspect-ratio:1000/460;touch-action:auto}
+.score{font:400 clamp(24px,2.6vw,42px)/1.15 Soccer,Rubik,sans-serif}
+.set{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:26px 50px;max-width:min(100%,104svh);margin:clamp(28px,3vw,44px) auto 0}
+.set fieldset{border:0;margin:0;padding:0;min-width:0}
+.set legend{padding:0;margin-bottom:10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:400 17px/1 Soccer,Rubik,sans-serif;color:var(--brown);background:#0000;border:0;box-shadow:inset 0 0 0 2px var(--brown);padding:14px 15px 13px;min-width:46px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+.opts button:hover{background:#fff6}
+.opts button[aria-pressed=true]{background:var(--brown);color:var(--amber)}
+.opts button:focus-visible{outline-color:var(--red);outline-offset:-5px}
+.opts .ball{width:46px;height:46px;padding:0;clip-path:none;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--brown)}
+.opts .ball:hover{background:var(--c)}
+.opts .ball[aria-pressed=true]{background:var(--c);box-shadow:inset 0 0 0 3px var(--brown),0 0 0 4px var(--amber),0 0 0 8px var(--brown)}
+.opts:has(.ball){gap:16px;padding:4px 8px}
+
+/* 4. hands */
+.hands{background:var(--navy);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+.hands figure{margin:0;position:relative;min-height:min(86svh,860px)}
+.hands figure img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:42% 50%}
+.hands>div{padding:clamp(56px,6vw,110px) var(--pad) clamp(56px,6vw,110px) clamp(28px,4.4vw,76px);align-self:center}
+#page .hands h2{font-size:clamp(48px,6.6vw,112px);line-height:.94}
+.hands p{margin-top:1.1em!important;max-width:27em}.hands h2+p{margin-top:2em!important}
+
+/* on a phone */
+.phone{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:clamp(30px,5vw,90px);padding:clamp(70px,8vw,130px) 0 clamp(70px,8vw,130px) var(--pad);overflow:hidden}
+.phone p{margin:1.3em 0 1.8em!important;max-width:26em}
+.phone figure{margin:0 -3vw 0 0;border:clamp(9px,1vw,16px) solid #15100e;border-radius:clamp(24px,3.4vw,54px);overflow:hidden;transform:rotate(-5deg);box-shadow:0 0 0 2px #6b5a50,0 40px 60px #32150e99}
+#page .phone figure img{width:100%;height:auto}
+
+/* 5. places */
+.places{position:relative;min-height:min(100svh,1000px);display:flex;align-items:flex-end;background:#120b08;overflow:hidden;isolation:isolate}
+.places>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;opacity:0;transition:opacity .7s;z-index:-2}
+.places>img.on{opacity:1}
+.places::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#120b08e8,#120b0899 34%,#120b0800 62%)}
+.places>div{padding:clamp(70px,8vw,120px) var(--pad);max-width:1200px}
+.places p{max-width:24em}
+.places ul{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0}
+.places button{display:block;background:none;border:0;padding:.09em 0;color:#fff;font:400 clamp(36px,5.7vw,92px)/1 Soccer,Rubik,sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer;transition:color .15s,transform .3s cubic-bezier(.16,1,.3,1)}
+.places button:hover{color:var(--amber)}
+.places button[aria-pressed=true]{color:var(--amber);transform:translateX(.35em)}
+
+/* 6. trophies */
+.cups{display:grid;grid-template-columns:repeat(4,1fr)}
+.cups article{position:relative;padding:clamp(28px,3vw,54px) clamp(18px,2.2vw,40px) 0;min-height:clamp(560px,54vw,860px);display:flex;flex-direction:column;overflow:hidden}
+.cups article:nth-child(1){background:#D0281F}.cups article:nth-child(2){background:var(--amber);color:var(--brown)}.cups article:nth-child(3){background:#1B49BC}.cups article:nth-child(4){background:#0E7A3B}
+.cups h3{font-size:clamp(27px,2.75vw,50px)}
+.cups p{margin-top:.8em!important;max-width:18em}
+.cups img{height:clamp(300px,31vw,500px)!important;width:auto;margin:auto auto -4px;filter:drop-shadow(0 0 34px #0005)}
+
+/* 7. close */
+.close{position:relative;background:var(--orange);color:#fff;padding:clamp(90px,11vw,180px) var(--pad) clamp(250px,27vw,520px);isolation:isolate;overflow:hidden}
+#page .close h2{font-size:clamp(56px,11vw,190px);line-height:.88}
+.close .row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px;margin-top:clamp(28px,3.4vw,54px)}
+.close .row p{max-width:25em;font-weight:500;color:var(--brown)}
+.heap{position:absolute;left:50%;bottom:max(-4.2vw,-62px);width:max(100%,1100px)!important;height:auto!important;transform:translateX(-50%);z-index:-1}
+.facts{background:var(--chalk);color:var(--brown);display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,110px);align-items:center;padding:clamp(54px,6vw,96px) var(--pad);position:relative;z-index:2}
+.marks{display:flex;gap:18px;align-items:center}
+#page .marks img{height:clamp(130px,13vw,190px);width:auto}
+.facts dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,3vw,54px)}
+.facts dt{font:400 24px/1.1 Soccer,Rubik,sans-serif}
+.facts dd{margin:.45em 0 0;font-size:17px;line-height:1.5}
+footer{background:var(--brown);padding:clamp(44px,5vw,80px) var(--pad);display:grid;grid-template-columns:auto 1fr;gap:30px clamp(30px,5vw,90px);align-items:center;font-size:16px;position:relative;z-index:2}
+footer img{width:150px;height:auto}
+footer a{text-underline-offset:4px}
+footer a:hover{color:var(--amber)}
+footer p+p{margin-top:.7em!important}
+footer small{font-size:15px;color:#d9bfa9}
+
+@media(min-aspect-ratio:17/10){#page .hero h1{font-size:min(8vw,13.2svh);top:clamp(84px,11.4svh,140px)}}
+@media(max-width:860px){
+ .top nav a:not(#nav-play):not(#nav-clubs){display:none}
+ .table header{grid-template-columns:1fr}
+ #page .hero h1{font-size:min(17vw,9.6svh);top:104px}
+ .stage{width:calc(100svh*1.22);left:63%;bottom:78px}
+ .hero .go{left:0;right:0;bottom:0;align-items:stretch;text-align:center}
+ .hero .stores{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff}
+ .hero .mq,.hero .soon{height:84px;width:auto;border-radius:0;box-shadow:none;padding:0 10px;align-items:center}
+ #page .hero .mq img{width:min(150px,40vw)}
+ .hero .mq:hover{transform:none}
+ .clubs{grid-template-columns:1fr}.rays{width:112vw}.spot{margin-top:84px}#page .clubs .cap{width:80%}
+ .badges{gap:4px;margin-top:36px}.badges button{padding:4px;width:calc((100% - 24px)/7)}
+ .phone{grid-template-columns:1fr;padding-right:0}.phone>div{padding-right:var(--pad)}.phone figure{margin:0 -16vw 0 0}
+ .facts{grid-template-columns:1fr}.facts dl{grid-template-columns:1fr;gap:20px}
+ .board{aspect-ratio:1059/1500;max-width:min(100%,58svh)}
+ .board img{width:141.643%!important;height:70.6%!important;transform-origin:0 0;transform:translateY(141.643%) rotate(-90deg)}
+ .board #goal{inset:auto;left:-4%;top:32%;width:108%}
+ .set{grid-template-columns:1fr}
+ .hands{grid-template-columns:1fr}
+ .hands figure{min-height:0;aspect-ratio:1}
+ .hands>div{padding:50px var(--pad) 70px}
+ .places{min-height:96svh}
+ .places>img{height:58%!important;object-position:45% 50%}
+ .places::after{background:linear-gradient(0deg,#120b08 43%,#120b0800 62%)}
+ .cups{grid-template-columns:1fr}
+ .cups article{min-height:0;display:grid;grid-template-columns:1fr 38%;gap:14px;padding:30px var(--pad) 0;align-items:end}
+ .cups article>div{align-self:center;padding-bottom:30px}
+ .cups img{height:auto!important;max-height:240px;max-width:100%!important;width:auto;margin:0 auto -3px}
+ footer{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 b,.stage{animation:none}.places>img,.btn,.places button,.clubs,.rays,.mq{transition:none}.cap.in{animation:none}}
+</style>
+</head>
+<body>
+<div id="page">
+
+<section class="hero">
+  <svg class="burst" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H250L420 190 210 105 330 300 90 170 170 400 0 260ZM380 0H560L640 150 520 70ZM760 0H850L815 120ZM1010 0H1190L1080 165 1100 70 960 210ZM1330 0H1600V230L1390 330 1500 190 1220 290 1400 120 1200 170ZM1600 330V480L1360 430ZM0 400V560L250 500Z"/></svg>
+  <h1><span><b>Flick bottle caps.</b></span><span><b>Score goals.</b></span></h1>
+  <div class="stage"><img src="art/hero.webp" width="2560" height="1440" alt="The captain of Rangers International, a red bottle cap, lined up behind the ball against Ranchers Bees on a painted table" fetchpriority="high"></div>
+  <div class="top">
+    <a id="logo-home" href="#page"><img src="art/logo.webp" width="900" height="359" alt="CANTAS TABLE SOCCER"></a>
+    <nav aria-label="Page"><a id="nav-trailer" href="#trailer">Trailer</a><a id="nav-clubs" href="#clubs">Clubs</a><a id="nav-play" href="#play">Take a shot</a><a id="nav-places" href="#places">Places</a><a id="nav-help" href="#help">Help</a></nav>
+  </div>
+  <div class="go"><div class="stores"><a class="mq" id="get-hero" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><div class="soon"><span>Coming soon on</span><b>Android</b></div></div></div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="story" id="trailer">
+  <p>Before stadiums, television and consoles, there was a flat surface, a handful of bottle caps and a lot of imagination. In Nigeria and across West Africa, children called it <em>Cantas</em>. Now it has a table of its own.</p>
+  <div class="film"><div id="film">
+    <img src="art/trailer.webp" width="1600" height="900" alt="A goal on the concrete table in the street court" loading="lazy">
+    <button class="play" id="playbtn" aria-label="Play the trailer"><canvas id="cap" width="480" height="480"></canvas><span class="fb"></span></button>
+  </div></div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="clubs" id="clubs">
+  <div class="pick"><h2>Play for a real club</h2><p>Every team in the game is a real Nigerian football club, with its own badge and its own colours on the caps. There are 21 of them.</p>
+  <div class="chosen"><img id="cbadge" src="art/crest-rangers.webp" width="300" height="300" alt=""><div><h3 id="cname" aria-live="polite">Rangers International</h3><a id="cplay" href="#play">Take a shot with them</a></div></div></div>
+  <div class="spot"><svg class="rays" viewBox="-500 -500 1000 1000" aria-hidden="true"><path id="rays" d=""/></svg><img class="cap" id="ccap" src="art/captain-rangers.webp" width="760" height="640" alt=""></div>
+  <div class="badges" id="badges" role="group" aria-label="Choose a club"></div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="table" id="play">
+  <header><h2>Go on, take a shot</h2><div class="score" id="score" role="status">Goals: 0</div><p>You are <b id="us">Rangers International</b>, against <b id="them">Ranchers Bees</b>. Pull one of your caps back, aim, and let go. The far goal is yours to hit.</p></header>
+  <div class="board" id="board">
+    <img id="surface" src="art/table-street.webp" width="1500" height="1059" alt="">
+    <canvas id="pitch" tabindex="0" role="application" aria-label="Playable table. Left and right arrows aim, up and down set the power, N picks the next cap, Enter flicks."></canvas>
+    <canvas id="goal" width="1500" height="690" aria-hidden="true"></canvas>
+  </div>
+  <div class="set">
+    <fieldset><legend>Six tables</legend><div class="opts" id="tables"></div></fieldset>
+    <fieldset><legend>Caps on each side</legend><div class="opts" id="sizes"></div></fieldset>
+    <fieldset><legend>Five balls</legend><div class="opts" id="balls"></div></fieldset>
+  </div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="hands">
+  <figure><img src="art/shot.webp" width="2000" height="1125" alt="A hand pulling a cap back, with the power gauge beside it" loading="lazy"></figure>
+  <div><h2>Pinch.<br>Pull.<br>Let go.</h2>
+  <p>On Meta Quest you play with your bare hands, or with controllers if you prefer. The further you pull, the harder the flick.</p>
+  <p>The impact dial sets where you strike the cap, so you can spin it, chip it or stop it short.</p></div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="phone">
+  <div><h2>Soon on your phone too</h2><p>The same clubs, tables and trophies are coming to Android. Touch a cap, pull it back with your finger and let go. Turn and zoom the table with two fingers.</p><div class="soon"><span>Coming soon on</span><b>Android</b></div></div>
+  <figure><img src="art/phone.webp" width="1600" height="900" alt="Enyimba against Ikorodu City on an Android phone, with both club badges on the scoreboard" loading="lazy"></figure>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="places" id="places">
+  <img class="on" src="art/tree.webp" alt="" width="2000" height="1125" loading="lazy"><img src="art/street.webp" alt="" width="1920" height="1080" loading="lazy"><img src="art/classroom.webp" alt="" width="2000" height="1125" loading="lazy"><img src="art/bar.webp" alt="" width="2000" height="1125" loading="lazy"><img src="art/bunker.webp" alt="" width="2000" height="1125" loading="lazy">
+  <div><p>Put the table in your own room, or take it somewhere else.</p>
+  <ul id="where"><li><button aria-pressed="true">Under a mango tree</button></li><li><button aria-pressed="false">Street court</button></li><li><button aria-pressed="false">Classroom</button></li><li><button aria-pressed="false">Bar</button></li><li><button aria-pressed="false">Bunker</button></li></ul></div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="cups" aria-label="Ways to play">
+  <article><div><h3>Exhibition</h3><p>One match, any two clubs. Play the computer, or a friend on the same table.</p></div><img src="art/trophy-royal.webp" width="418" height="535" alt="" loading="lazy"></article>
+  <article><div><h3>League</h3><p>Eight clubs, seven matches. Most points wins.</p></div><img src="art/trophy-tall.webp" width="235" height="523" alt="" loading="lazy"></article>
+  <article><div><h3>Playoffs</h3><p>Sixteen clubs. Lose once and you are out.</p></div><img src="art/trophy-cup.webp" width="352" height="535" alt="" loading="lazy"></article>
+  <article><div><h3>Tournament</h3><p>Four groups, then the knockout rounds.</p></div><img src="art/trophy-star.webp" width="188" height="521" alt="" loading="lazy"></article>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="close">
+  <h2>Your turn.</h2>
+  <div class="row"><div class="stores"><a class="mq" id="get-close" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><div class="soon"><span>Coming soon on</span><b>Android</b></div></div><p>No internet needed to play. Matches are saved, so you can stop and carry on later.</p></div>
+  <img class="heap" src="art/heap.webp" width="2560" height="487" alt="" loading="lazy">
+</section>
+
+<div class="rail" aria-hidden="true"></div>
+<section class="facts" id="rating">
+  <div class="marks"><img src="art/pegi-3.svg" width="426" height="519" alt="PEGI 3"><img src="art/esrb-e.svg" width="397" height="595" alt="ESRB Everyone"></div>
+  <dl><div><dt>Age rating</dt><dd>PEGI 3 in Europe. Everyone in North America. 15 and over in South Korea and Taiwan.</dd></div>
+  <div><dt>Content</dt><dd>Alcohol Reference: one of the five places is a bar.</dd></div>
+  <div><dt>Made for</dt><dd>Teens and adults, 13 and over.</dd></div>
+  <div><dt>Category</dt><dd>Sports: soccer and simulation.</dd></div>
+  <div><dt>Plays on</dt><dd>Meta Quest 3, 3S, Pro and 2. Android phones coming soon.</dd></div>
+  <div><dt>Price</dt><dd>Free.</dd></div></dl>
+</section>
+<footer id="help">
+  <img src="art/thumbo.webp" width="500" height="449" alt="Thumbo Interactive" loading="lazy">
+  <div><p>Questions or problems? Write to <a id="mail" href="mailto:thumbointeractive@gmail.com">thumbointeractive@gmail.com</a>. <a id="privacy" href="privacy.html">Privacy policy</a></p>
+  <p><small>Thumbo Interactive is a trading name of RAKUNMI REPUBLIC LTD, registered in England and Wales, company number 17271230. Registered office: 128 City Road, London, EC1V 2NX. Meta Quest is a trademark of Meta Platforms, Inc. Android is a trademark of Google LLC. Club names and badges belong to their clubs.</small></p></div>
+</footer>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ART=n=>'art/'+n+'.webp',RIV={src:'cantas.riv'},WASM='rive.wasm',RIVEJS='rive.js';
+
+/* Rive: goal burst and play button. The page works without it. */
+let goalRive,fireGoal=()=>{};
+const startRive=()=>{try{
+  rive.RuntimeLoader.setWasmUrl(WASM);if('suppressDeprecationWarnings'in rive.Rive)rive.Rive.suppressDeprecationWarnings=['state-machines-param','state-machine-inputs'];
+  goalRive=new rive.Rive({...RIV,canvas:$('goal'),artboard:'Goal',stateMachines:'Match',autoplay:true,onLoad(){const t=goalRive.stateMachineInputs('Match').find(i=>i.name==='goal');fireGoal=()=>t.fire()}});
+  const b=$('playbtn'),pr=new rive.Rive({...RIV,canvas:$('cap'),artboard:'Play',stateMachines:'Button',autoplay:true,onLoad(){b.classList.add('rv');const h=pr.stateMachineInputs('Button').find(i=>i.name==='hover');
+    if(calm){pr.pause();return}
+    for(const e of['pointerenter','focus'])b.addEventListener(e,()=>h.value=true);for(const e of['pointerleave','blur'])b.addEventListener(e,()=>h.value=false)}});
+}catch(e){console.warn(e)}};
+const rw=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;rw.disconnect();const s=document.createElement('script');s.src=RIVEJS;s.onload=startRive;document.head.append(s)},{rootMargin:'900px'});rw.observe($('film'));rw.observe($('board'));
+
+$('playbtn').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/woam08SGv_k?rel=0&autoplay=1';f.title='CANTAS TABLE SOCCER: trailer';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;$('film').replaceChildren(f);f.focus()});
+
+/* places */
+const pics=[...document.querySelectorAll('.places>img')],spots=[...$('where').querySelectorAll('button')];
+spots.forEach((b,i)=>b.addEventListener('click',()=>{spots.forEach((o,k)=>o.setAttribute('aria-pressed',k===i));pics.forEach((p,k)=>{p.loading='eager';p.classList.toggle('on',k===i)})}));
+
+/* the table. Units: pixels of the 1500 x 1059 picture. */
+const W=1500,H=1059,cv=$('pitch'),cx=cv.getContext('2d'),L=80,T=78,Rr=1420,B=981,GY0=402,GY1=656,GX=1352,GXl=148;
+const img=n=>{const i=new Image;i.src=ART(n);i.onload=()=>dirty=true;return i};
+let HOME=img('club-rangers'),AWAY=img('club-ranchersbees');const KEEP=img('cap-violet'),BALL=img('cap-ball');
+const tables=[['street','Street art'],['turf','Classic turf'],['concrete','Concrete court'],['wooden','Wooden court'],['original','Original'],['board','Board']];
+const tints=[['#FFFFFF','White'],['#F7DC20','Yellow'],['#CBDA3A','Green'],['#D68D50','Copper'],['#BB7502','Gold']];
+const FORM={5:[[.07,.5],[.24,.27],[.24,.73],[.36,.34],[.41,.6]],7:[[.07,.5],[.22,.25],[.2,.62],[.31,.8],[.33,.4],[.42,.2],[.41,.6]],9:[[.07,.5],[.19,.2],[.18,.42],[.19,.8],[.29,.3],[.28,.62],[.36,.14],[.42,.38],[.41,.62]],11:[[.07,.5],[.17,.15],[.15,.38],[.16,.63],[.17,.86],[.27,.27],[.26,.5],[.28,.75],[.37,.13],[.42,.36],[.41,.62]]};
+let size=5,tint='#FFFFFF',goals=0,caps=[],ball,drag=null,sel=null,aim={a:0,p:0},dirty=true,port=false,k=1,dpr=1,hold=0,used=false,ballPic=null;
+const R=()=>port?44:36,BR=()=>port?31:26;
+const mk=(x,y,r,m,pic,mine)=>({x,y,r,m,pic,mine,vx:0,vy:0,a:0,w:0});
+function reset(){caps=[];const X=f=>L+f*(Rr-L),Y=f=>T+f*(B-T);
+  FORM[size].forEach(([x,y],i)=>{caps.push(mk(X(x),Y(y),R(),1,HOME,true));caps.push(mk(X(1-x)+(i?18:-14),Y(i?1-y+.05:.43),R(),i?1:1.6,i?AWAY:KEEP,false))});
+  ball=mk(X(.5),Y(.555),BR(),.45,null,false);sel=caps.filter(c=>c.mine).at(-1);dirty=true}
+function tintBall(){if(!BALL.naturalWidth)return;const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.drawImage(BALL,0,0,200,200);g.globalCompositeOperation='multiply';g.fillStyle=tint;g.fillRect(0,0,200,200);g.globalCompositeOperation='destination-in';g.drawImage(BALL,0,0,200,200);ballPic=c;dirty=true}
+BALL.onload=tintBall;
+function fit(){const r=cv.getBoundingClientRect(),was=port;port=r.height>r.width;dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;k=(port?r.width/H:r.width/W);if(was!==port||!caps.length)reset();dirty=true}
+/* portrait: the picture is turned so the far goal is at the top */
+const toT=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;return port?{x:W-y,y:x}:{x,y}};
+const moving=()=>[ball,...caps].some(c=>c.vx||c.vy);
+function pair(a,b,e){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=a.r+b.r-d;if(o<=0)return;const nx=dx/d,ny=dy/d,s=a.m+b.m;a.x-=nx*o*b.m/s;a.y-=ny*o*b.m/s;b.x+=nx*o*a.m/s;b.y+=ny*o*a.m/s;const v=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(v<=0)return;const j=(1+e)*v/(1/a.m+1/b.m);a.vx-=j*nx/a.m;a.vy-=j*ny/a.m;b.vx+=j*nx/b.m;b.vy+=j*ny/b.m;const t=(a.vx-b.vx)*-ny+(a.vy-b.vy)*nx;a.w+=t*.004;b.w+=t*.006}
+const POSTS=[[GX,GY0],[GX,GY1],[GXl,GY0],[GXl,GY1]];
+function step(dt){const all=[ball,...caps];for(const c of all){c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.w*dt;const s=Math.hypot(c.vx,c.vy);if(s){const n=Math.max(0,s-(c===ball?520:880)*dt-s*.55*dt);c.vx*=n/s;c.vy*=n/s}c.w*=1-2.4*dt;
+    if(c.x<L+c.r){c.x=L+c.r;c.vx=Math.abs(c.vx)*.72}if(c.x>Rr-c.r){c.x=Rr-c.r;c.vx=-Math.abs(c.vx)*.72}if(c.y<T+c.r){c.y=T+c.r;c.vy=Math.abs(c.vy)*.72}if(c.y>B-c.r){c.y=B-c.r;c.vy=-Math.abs(c.vy)*.72}
+    for(const[x,y]of POSTS){const dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy)||1,o=c.r+7-d;if(o>0){const nx=dx/d,ny=dy/d,v=c.vx*nx+c.vy*ny;c.x+=nx*o;c.y+=ny*o;if(v<0){c.vx-=1.7*v*nx;c.vy-=1.7*v*ny}}}}
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)pair(all[i],all[j],.86);
+  if(!hold&&ball.y>GY0&&ball.y<GY1){if(ball.x>GX+8)score(true);else if(ball.x<GXl-8)score(false)}}
+function score(ours){hold=performance.now()+(ours?2000:1300);if(ours){goals++;$('score').textContent='Goals: '+goals;if(!calm)fireGoal()}else $('score').textContent='Own goal. Goals: '+goals}
+function flick(c,a,p){c.vx=Math.cos(a)*p*2500;c.vy=Math.sin(a)*p*2500;c.w=(Math.random()-.5)*8;used=true;dirty=true}
+function put(c,pic,turn){cx.save();cx.translate(c.x,c.y);cx.rotate(c.a+turn);const s=c.r*1.05;cx.drawImage(pic,-s,-s,2*s,2*s);cx.restore()}
+function draw(t){cx.setTransform(dpr*k,0,0,dpr*k,0,0);cx.clearRect(0,0,port?H:W,port?W:H);if(port)cx.transform(0,-1,1,0,0,W);const turn=port?Math.PI/2:0,all=[ball,...caps];
+  for(const c of all){cx.fillStyle='#1009';cx.beginPath();cx.ellipse(c.x+(port?-6:5),c.y+(port?4:8),c.r*1.02,c.r*1.02,0,0,7);cx.fill()}
+  const tgt=drag||(document.activeElement===cv&&!moving()?{c:sel,a:aim.a,p:aim.p||.45}:null);
+  if(tgt&&tgt.p>.02){const{c,a,p}=tgt;cx.save();cx.translate(c.x,c.y);cx.rotate(a);cx.strokeStyle='#fff';cx.lineWidth=12;cx.lineCap='round';cx.setLineDash([.1,26]);cx.beginPath();cx.moveTo(c.r+16,0);cx.lineTo(c.r+40+p*420,0);cx.stroke();cx.setLineDash([]);
+    const n=9,on=Math.ceil(p*n);for(let i=0;i<n;i++){cx.beginPath();cx.arc(0,0,c.r+32,Math.PI-.95+i*.215,Math.PI-.95+i*.215+.165);cx.lineCap='butt';cx.lineWidth=26;cx.strokeStyle=i<on?(i<4?'#2FA84A':i<7?'#FCB816':'#E8170B'):'#1C1412AA';cx.stroke()}cx.restore()}
+  else if(!used&&sel&&!moving()){const o=calm?.6:(Math.sin(t/420)+1)/2,dx=sel.x-ball.x,dy=sel.y-ball.y,a=Math.atan2(dy,dx);cx.save();cx.translate(sel.x,sel.y);cx.strokeStyle='#fff';cx.lineWidth=5;cx.beginPath();cx.arc(0,0,sel.r+10+o*7,0,7);cx.stroke();cx.rotate(a);cx.translate(sel.r+22+o*26,0);cx.lineCap=cx.lineJoin='round';cx.lineWidth=9;cx.beginPath();cx.moveTo(0,0);cx.lineTo(84,0);cx.moveTo(56,-24);cx.lineTo(84,0);cx.lineTo(56,24);cx.stroke();cx.restore();dirty=true}
+  for(const c of caps)if(c.pic.naturalWidth)put(c,c.pic,turn);if(ballPic)put(ball,ballPic,turn)}
+let last=0,acc=0,seen=false;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;if(!seen)return;
+  if(moving()||hold){acc+=dt;while(acc>1/240){step(1/240);acc-=1/240}dirty=true}
+  if(hold&&t>hold){hold=0;reset()}
+  if(dirty){dirty=false;draw(t)}}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;dirty=true},{rootMargin:'100px'}).observe(cv);
+const pull=e=>{const p=toT(e),dx=drag.c.x-p.x,dy=drag.c.y-p.y,d=Math.hypot(dx,dy);drag.a=Math.atan2(dy,dx);drag.p=Math.min(1,Math.max(0,d-12)/300);dirty=true};
+const near=p=>caps.filter(c=>c.mine).map(c=>[Math.hypot(c.x-p.x,c.y-p.y),c]).sort((a,b)=>a[0]-b[0])[0];
+cv.addEventListener('pointerdown',e=>{if(moving()||hold)return;const[d,c]=near(toT(e));if(d>Math.max(c.r*1.3,30/k))return;sel=c;drag={c,a:0,p:0};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');dirty=true});
+cv.addEventListener('pointermove',e=>drag&&pull(e));
+const drop=e=>{if(!drag)return;const d=drag;drag=null;cv.classList.remove('drag');if(e.type==='pointerup'&&d.p>.03)flick(d.c,d.a,d.p);dirty=true};
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+cv.addEventListener('focus',()=>{if(sel)aim={a:Math.atan2(ball.y-sel.y,ball.x-sel.x),p:.45};dirty=true});cv.addEventListener('blur',()=>dirty=true);
+cv.addEventListener('keydown',e=>{const mine=caps.filter(c=>c.mine);let ok=true;if(e.key==='ArrowLeft')aim.a-=.05;else if(e.key==='ArrowRight')aim.a+=.05;else if(e.key==='ArrowUp')aim.p=Math.min(1,aim.p+.05);else if(e.key==='ArrowDown')aim.p=Math.max(.1,aim.p-.05);else if(e.key==='n'||e.key==='N'){sel=mine[(mine.indexOf(sel)+1)%mine.length];aim.a=Math.atan2(ball.y-sel.y,ball.x-sel.x)}else if(e.key==='Enter'){if(!moving()&&!hold)flick(sel,aim.a,aim.p)}else ok=false;if(ok){e.preventDefault();dirty=true}});
+/* clubs */
+const CLUBS=[["abiawarriors","Abia Warriors","#F2EFE8","#DE1F1C"],["barau","Barau","#19A6EA","#0B0B62"],["bendelinsurance","Bendel Insurance","#F6CB12","#0B7A38"],["doma","Doma United","#34459E","#F6F2E8"],["elkanemi","El-Kanemi Warriors","#2CA25C","#F6F2E8"],["enyimba","Enyimba","#0F6AD0","#F0B92C"],["ikorodu","Ikorodu City","#960A0C","#FFD60A"],["interlagos","Inter Lagos","#EC008C","#12296B"],["kanopillars","Kano Pillars","#0B8A3C","#F5DC1E"],["katsina","Katsina United","#0C8F46","#F4D820"],["kunkhalifat","Kun Khalifat","#D8121C","#17171A"],["kwara","Kwara United","#13924A","#B5243A"],["nasarawa","Nasarawa United","#8FC268","#F3EBC2"],["nigertornadoes","Niger Tornadoes","#4FA9E0","#B3125C"],["plateau","Plateau United","#F2E020","#2F8F3A"],["ranchersbees","Ranchers Bees","#F8C414","#151312"],["rangers","Rangers International","#D9261C","#F6F2E8"],["rivers","Rivers United","#9CCFEA","#CF342B"],["shootingstars","Shooting Stars","#3F69A9","#C9A256"],["sportinglagos","Sporting Lagos","#F2F0EA","#22336F"],["warriwolves","Warri Wolves","#0C2E86","#1FB0E4"]];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),far=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i])),lum=h=>{const[a,b,c]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a+.7152*b+.0722*c};
+{let d='';for(let i=0;i<22;i++){const a=i/22*6.2832+(i%3-1)*.05,w=.075+(i%4)*.018,l=400+(i*137%5)*24;d+='M'+[a-w,a+w].map(t=>(Math.cos(t)*120).toFixed()+' '+(Math.sin(t)*120).toFixed()).join('L')+'L'+(Math.cos(a+w*1.1)*l).toFixed()+' '+(Math.sin(a+w*1.1)*l).toFixed()+'L'+(Math.cos(a-w*1.1)*(l-46)).toFixed()+' '+(Math.sin(a-w*1.1)*(l-46)).toFixed()+'Z'}$('rays').setAttribute('d',d)}
+function wear(c){const box=document.querySelector('.clubs').style,cap=$('ccap'),foe=['ranchersbees','enyimba','rangers','kanopillars'].map(k=>CLUBS.find(x=>x[0]===k)).find(x=>far(x[2],c[2])>150);
+  box.setProperty('--c',c[2]);box.setProperty('--k',c[3]);box.setProperty('--ink',lum(c[2])>.21?'#1C1412':'#fff');
+  $('cbadge').src=ART('crest-'+c[0]);$('cname').textContent=$('us').textContent=c[1];$('them').textContent=foe[1];
+  const n=new Image;n.onload=()=>{cap.src=n.src;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')};n.src=ART('captain-'+c[0]);
+  HOME=img('club-'+c[0]);AWAY=img('club-'+foe[0]);hold=0;goals=0;$('score').textContent='Goals: 0';reset();
+  for(const b of $('badges').children)b.setAttribute('aria-pressed',b.dataset.c===c[0])}
+for(const c of CLUBS){const b=document.createElement('button'),i=new Image(150,150);b.type='button';b.dataset.c=c[0];i.loading='lazy';i.src=ART('crest-'+c[0]);i.alt=c[1];b.title=c[1];b.setAttribute('aria-pressed',c[0]==='rangers');b.append(i);b.addEventListener('click',()=>wear(c));$('badges').append(b)}
+function group(id,list,cur,make,pick){const box=$(id);list.forEach(v=>{const b=document.createElement('button');b.type='button';make(b,v);b.setAttribute('aria-pressed',v===cur);b.addEventListener('click',()=>{for(const o of box.children)o.setAttribute('aria-pressed',o===b);pick(v)});box.append(b)})}
+group('tables',tables,tables[0],(b,v)=>b.textContent=v[1],v=>$('surface').src=ART('table-'+v[0]));
+const sizes=[5,7,9,11];group('sizes',sizes,5,(b,v)=>b.textContent=v,v=>{size=v;hold=0;reset()});
+group('balls',tints,tints[0],(b,v)=>{b.className='ball';b.style.setProperty('--c',v[0]);b.setAttribute('aria-label',v[1]+' ball')},v=>{tint=v[0];tintBall()});
+new ResizeObserver(fit).observe(cv);fit();requestAnimationFrame(loop);
+window.__t={get s(){return{goals,moving:moving(),ball,caps,port,k}},flick};
+})();
+</script>
+</body>
+</html>
