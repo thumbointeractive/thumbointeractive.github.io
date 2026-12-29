@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CANTAS TABLE SOCCER</title>
-<meta name="description" content="Table football played with bottle caps. Flick a cap, hit the ball, score. Free on Meta Quest, coming soon on Android.">
+<meta name="description" content="Table football played with bottle caps. Flick a cap, hit the ball, score. Free on Meta Quest and Android phones.">
 <meta property="og:title" content="CANTAS TABLE SOCCER">
-<meta property="og:description" content="Table football played with bottle caps. Free on Meta Quest, coming soon on Android.">
+<meta property="og:description" content="Table football played with bottle caps. Free on Meta Quest and Android phones.">
 <meta property="og:image" content="https://thumbointeractive.github.io/cantas-table-soccer/Hero.png">
 <meta name="theme-color" content="#F06123">
 <link rel="icon" href="Icon.png">
@@ -51,12 +51,12 @@ body{margin:0;background:var(--brown);color:var(--chalk);font:400 clamp(17px,1.2
 @keyframes set{from{transform:translate(-50%,9%)}}
 
 /* store links: the marks stay exactly as Meta and Google draw them */
-.stores{display:flex;flex-wrap:wrap;gap:14px}
+.stores{display:flex;flex-wrap:wrap;gap:20px}
 .mq{display:flex;flex-direction:column;justify-content:center;gap:9px;height:76px;padding:0 26px;background:#fff;border-radius:9px;text-decoration:none;color:#1c1412!important;font-weight:500;font-size:14px;line-height:1}
 #page .mq img{width:184px;height:auto}
-.soon{display:flex;flex-direction:column;justify-content:center;gap:7px;width:max-content;height:76px;padding:0 26px;border-radius:9px;background:var(--brown);color:var(--chalk);font-weight:500;font-size:14px;line-height:1}
-.soon b{font:400 27px/1 Soccer,Rubik,sans-serif}
-.mq,.soon{box-shadow:0 8px 20px #32150e55}.mq{transition:transform .15s}.mq:hover{transform:translateY(-3px)}
+.gp{display:block;position:relative;width:255px;height:76px;overflow:hidden;border-radius:9px}
+#page .gp img{position:absolute;left:-18.5px;top:-18.5px;width:292px;max-width:none;height:113px}
+.mq,.gp{box-shadow:0 8px 20px #32150e55;transition:transform .15s}.mq:hover,.gp:hover{transform:translateY(-3px)}
 
 /* 2. story and trailer */
 .story{background:var(--brown);padding:clamp(80px,11vw,170px) var(--pad) clamp(80px,10vw,150px);position:relative}
@@ -173,9 +173,10 @@ footer small{font-size:15px;color:#d9bfa9}
  .stage{width:calc(100svh*1.22);left:63%;bottom:78px}
  .hero .go{left:0;right:0;bottom:0;align-items:stretch;text-align:center}
  .hero .stores{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff}
- .hero .mq,.hero .soon{height:84px;width:auto;border-radius:0;box-shadow:none;padding:0 10px;align-items:center}
+ .hero .mq,.hero .gp{height:84px;width:auto;border-radius:0;box-shadow:none;padding:0 10px;align-items:center}
+ #page .hero .gp img{left:50%;top:50%;width:min(184px,48vw);height:auto;transform:translate(-50%,-50%)}
  #page .hero .mq img{width:min(150px,40vw)}
- .hero .mq:hover{transform:none}
+ .hero .mq:hover,.hero .gp:hover{transform:none}
  .clubs{grid-template-columns:1fr}.rays{width:112vw}.spot{margin-top:84px}#page .clubs .cap{width:80%}
  .badges{gap:4px;margin-top:36px}.badges button{padding:4px;width:calc((100% - 24px)/7)}
  .phone{grid-template-columns:1fr;padding-right:0}.phone>div{padding-right:var(--pad)}.phone figure{margin:0 -16vw 0 0}
@@ -196,7 +197,7 @@ footer small{font-size:15px;color:#d9bfa9}
  .cups img{height:auto!important;max-height:240px;max-width:100%!important;width:auto;margin:0 auto -3px}
  footer{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 b,.stage{animation:none}.places>img,.btn,.places button,.clubs,.rays,.mq{transition:none}.cap.in{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 b,.stage{animation:none}.places>img,.btn,.places button,.clubs,.rays,.mq,.gp{transition:none}.cap.in{animation:none}}
 </style>
 </head>
 <body>
@@ -210,7 +211,7 @@ footer small{font-size:15px;color:#d9bfa9}
     <a id="logo-home" href="#page"><img src="art/logo.webp" width="900" height="359" alt="CANTAS TABLE SOCCER"></a>
     <nav aria-label="Page"><a id="nav-trailer" href="#trailer">Trailer</a><a id="nav-clubs" href="#clubs">Clubs</a><a id="nav-play" href="#play">Take a shot</a><a id="nav-places" href="#places">Places</a><a id="nav-help" href="#help">Help</a></nav>
   </div>
-  <div class="go"><div class="stores"><a class="mq" id="get-hero" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><div class="soon"><span>Coming soon on</span><b>Android</b></div></div></div>
+  <div class="go"><div class="stores"><a class="mq" id="get-hero" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><a class="gp" id="play-hero" href="https://play.google.com/store/apps/details?id=com.cantastablesoccer.phone"><img src="art/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></div></div>
 </section>
 <div class="rail" aria-hidden="true"></div>
 
@@ -255,7 +256,7 @@ footer small{font-size:15px;color:#d9bfa9}
 <div class="rail" aria-hidden="true"></div>
 
 <section class="phone">
-  <div><h2>Soon on your phone too</h2><p>The same clubs, tables and trophies are coming to Android. Touch a cap, pull it back with your finger and let go. Turn and zoom the table with two fingers.</p><div class="soon"><span>Coming soon on</span><b>Android</b></div></div>
+  <div><h2>On your phone too</h2><p>The same clubs, tables and trophies, on your Android phone. Touch a cap, pull it back with your finger and let go. Turn and zoom the table with two fingers.</p><a class="gp" id="play-phone" href="https://play.google.com/store/apps/details?id=com.cantastablesoccer.phone"><img src="art/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></div>
   <figure><img src="art/phone.webp" width="1600" height="900" alt="Enyimba against Ikorodu City on an Android phone, with both club badges on the scoreboard" loading="lazy"></figure>
 </section>
 <div class="rail" aria-hidden="true"></div>
@@ -277,7 +278,7 @@ footer small{font-size:15px;color:#d9bfa9}
 
 <section class="close">
   <h2>Your turn.</h2>
-  <div class="row"><div class="stores"><a class="mq" id="get-close" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><div class="soon"><span>Coming soon on</span><b>Android</b></div></div><p>No internet needed to play. Matches are saved, so you can stop and carry on later.</p></div>
+  <div class="row"><div class="stores"><a class="mq" id="get-close" href="https://www.meta.com/experiences/cantas-table-soccer/1441784105692718/"><span>Get it free on</span><img src="art/meta-quest.svg" width="747" height="96" alt="Meta Quest"></a><a class="gp" id="play-close" href="https://play.google.com/store/apps/details?id=com.cantastablesoccer.phone"><img src="art/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></div><p>No internet needed to play. Matches are saved, so you can stop and carry on later.</p></div>
   <img class="heap" src="art/heap.webp" width="2560" height="487" alt="" loading="lazy">
 </section>
 
@@ -288,13 +289,13 @@ footer small{font-size:15px;color:#d9bfa9}
   <div><dt>Content</dt><dd>Alcohol Reference: one of the five places is a bar.</dd></div>
   <div><dt>Made for</dt><dd>Teens and adults, 13 and over.</dd></div>
   <div><dt>Category</dt><dd>Sports: soccer and simulation.</dd></div>
-  <div><dt>Plays on</dt><dd>Meta Quest 3, 3S, Pro and 2. Android phones coming soon.</dd></div>
+  <div><dt>Plays on</dt><dd>Meta Quest 3, 3S, Pro and 2. Android phones with Android 12L or newer.</dd></div>
   <div><dt>Price</dt><dd>Free.</dd></div></dl>
 </section>
 <footer id="help">
   <img src="art/thumbo.webp" width="500" height="449" alt="Thumbo Interactive" loading="lazy">
   <div><p>Questions or problems? Write to <a id="mail" href="mailto:thumbointeractive@gmail.com">thumbointeractive@gmail.com</a>. <a id="privacy" href="privacy.html">Privacy policy</a></p>
-  <p><small>Thumbo Interactive is a trading name of RAKUNMI REPUBLIC LTD, registered in England and Wales, company number 17271230. Registered office: 128 City Road, London, EC1V 2NX. Meta Quest is a trademark of Meta Platforms, Inc. Android is a trademark of Google LLC. Club names and badges belong to their clubs.</small></p></div>
+  <p><small>Thumbo Interactive is a trading name of RAKUNMI REPUBLIC LTD, registered in England and Wales, company number 17271230. Registered office: 128 City Road, London, EC1V 2NX. Meta Quest is a trademark of Meta Platforms, Inc. Android, Google Play and the Google Play logo are trademarks of Google LLC. Club names and badges belong to their clubs.</small></p></div>
 </footer>
 </div>
 
